@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Debt Tracker Dashboard — ₹ (INR)</title>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Debt Tracker Dashboard — <span class="muted">₹ (INR)</span></h1>
+      <div class="controls">
+        <button class="btn" id="btn-add">+ Add Debt</button>
+        <button class="btn ghost" id="btn-clear">Clear All</button>
+      </div>
+    </header>
+
+    <div class="grid cols-2">
+      <!-- Debt Table -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <h3 style="margin:0 0 6px 0">Your Debts</h3>
+            <div class="small">Edit any row. Balance auto-calculates. Data saved in your browser.</div>
+          </div>
+          <div class="small" id="summary-total">Total Debt: ₹0</div>
+        </div>
+
+        <table id="debts-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Interest %</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Due Date</th>
+              <th>Class</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="debts-body"></tbody>
+        </table>
+
+        <div class="footer-note">
+          Tip: Mark debts as <strong>Good</strong> if they are investments (education, home) and <strong>Bad</strong> if they are high-interest consumer debts.
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="card">
+        <h3 style="margin-top:0">Visuals</h3>
+        <div style="display:flex;gap:12px;flex-direction:column">
+          <div>
+            <div class="small">Good vs Bad Debt (Total Amount)</div>
+            <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+          </div>
+
+          <div>
+            <div class="small">Debt Composition (by amount)</div>
+            <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+      <div class="card modal-content">
+        <h3 id="modal-title">Add Debt</h3>
+        <div style="margin-top:8px">
+          <div class="form-row">
+            <input id="inp-type" placeholder="Debt Type (e.g., Credit Card, Home Loan)" style="flex:1">
+            <select id="inp-class" style="width:160px">
+              <option value="bad">Bad Debt</option>
+              <option value="good">Good Debt</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input id="inp-amount" type="number" min="0" step="0.01" placeholder="Amount (₹)" />
+            <input id="inp-interest" type="number" min="0" step="0.01" placeholder="Interest % (annual)" />
+            <input id="inp-paid" type="number" min="0" step="0.01" placeholder="Amount Paid (₹)" />
+            <input id="inp-due" type="date" />
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+            <button class="btn ghost" id="modal-cancel">Cancel</button>
+            <button class="btn" id="modal-save">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
